@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ClimaForm – Engineered for posture. Tuned to temperature.</title>
+  <meta name="description" content="ClimaForm: Engineered for posture. Tuned to temperature. Reserva la silla más avanzada del mundo.">
+  <meta name="keywords" content="ClimaForm, silla, postura, temperatura, reserva, ergonómica, oficina, mochila, chair, posture, temperature, office, backpack">
+  <link rel="canonical" href="https://climaform.com/" />
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #000;
+      color: #fff;
+      overflow-x: hidden;
+      opacity: 0;
+      animation: fadeInBody 1.5s ease-out forwards;
+      transition: background 0.5s;
+    }
+    header, .features, footer, .testimonios, .how-it-works {
+      text-align: center;
+      padding: 40px;
+      animation: fadeUp 2s ease-out forwards;
+    }
+    h1 { font-size: 3em; margin-bottom: 10px; }
+    p, h2, li { font-size: 1.2em; color: #ccc; }
+    .language-selector {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      z-index: 10;
+    }
+    .language-selector button {
+      background-color: #222;
+      color: #fff;
+      border: none;
+      padding: 8px 16px;
+      margin-left: 10px;
+      cursor: pointer;
+      font-size: 1.2em;
+      border-radius: 5px;
+      transition: background 0.2s;
+    }
+    .language-selector button:hover {
+      background-color: #ff5c00;
+      color: #fff;
+    }
+    .silla-sticky-container {
+      position: fixed;
+      right: 4vw;
+      top: 16vh;
+      z-index: 50;
+      transition: 
+        top 0.4s cubic-bezier(.6,.1,.6,1), 
+        left 0.6s cubic-bezier(.6,.1,.6,1), 
+        right 0.6s cubic-bezier(.6,.1,.6,1),
+        transform 0.6s cubic-bezier(.6,.1,.6,1);
+      pointer-events: none;
+      width: 320px;
+      max-width: 92vw;
+      height: 420px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .silla-img {
+      width: 100%;
+      height: 100%;
+      border-radius: 12px;
+      background: transparent;
+      box-shadow: 0 0 40px rgba(0,255,255,0.08);
+      object-fit: contain;
+      pointer-events: auto;
+      transition: 
+        box-shadow 0.4s,
+        width 0.6s cubic-bezier(.6,.1,.6,1),
+        height 0.6s cubic-bezier(.6,.1,.6,1),
+        transform 0.6s cubic-bezier(.6,.1,.6,1);
+    }
+    .silla-mini {
+      width: 120px !important;
+      height: 120px !important;
+      transform: scale(0.6);
+      box-shadow: 0 0 18px 5px #00e0ff55;
+      transition: box-shadow 0.6s, transform 0.6s, width 0.6s, height 0.6s;
+    }
+    .silla-center {
+      left: 50% !important;
+      right: auto !important;
+      top: 12vh !important;
+      transform: translateX(-50%) scale(1) !important;
+      width: 320px !important;
+      height: 420px !important;
+      transition: all 0.6s cubic-bezier(.6,.1,.6,1);
+      justify-content: center;
+    }
+    .silla-sticky-container.centering {
+      left: 50% !important;
+      right: auto !important;
+      top: 12vh !important;
+      transform: translateX(-50%);
+      width: 320px !important;
+      height: 420px !important;
+      transition: all 0.6s cubic-bezier(.6,.1,.6,1);
+    }
+    .features ul {
+      list-style: none;
+      padding: 0;
+    }
+    .features li {
+      margin: 15px 0;
+    }
+    footer button {
+      padding: 12px 25px;
+      background-color: #ff5c00;
+      color: white;
+      font-size: 1em;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .testimonial-card {
+      background-color: #222;
+      margin: 20px auto;
+      padding: 20px;
+      width: 90%;
+      border-radius: 10px;
+      color: #eee;
+      text-align: left;
+      max-width: 540px;
+      position: relative;
+      box-shadow: 0 0 12px #111a;
+    }
+    .stars {
+      color: #ffcc00;
+      font-size: 1.3em;
+      margin-bottom: 8px;
+      display: inline-block;
+    }
+    .country {
+      font-weight: bold;
+      color: #1ecbe1;
+      font-size: 1em;
+      margin-left: 8px;
+    }
+    .how-it-works ol {
+      list-style: decimal inside;
+      text-align: left;
+      margin: 0 auto;
+      width: 60%;
+      font-size: 1.1em;
+      color: #ddd;
+    }
+    #confetti-canvas {
+      position: fixed;
+      pointer-events: none;
+      left: 0; top: 0;
+      width: 100vw; height: 100vh;
+      z-index: 9999;
+      display: none;
+    }
+    @keyframes fadeInBody { to { opacity: 1; } }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @media (max-width: 600px) {
+      .testimonial-card { width: 98%; }
+      .how-it-works ol { width: 90%; }
+      .silla-sticky-container { width: 95vw; height: 180px;}
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="confetti-canvas"></canvas>
+
+  <header>
+    <h1 id="titulo">ClimaForm</h1>
+    <p id="subtitulo">Engineered for posture. Tuned to temperature.</p>
+    <div class="language-selector">
+      <button onclick="setLanguage('es')">🇪🇸</button>
+      <button onclick="setLanguage('en')">🇺🇸</button>
+      <button onclick="setLanguage('fr')">🇫🇷</button>
+      <button onclick="setLanguage('pt')">🇧🇷</button>
+    </div>
+  </header>
+
+  <!-- Silla sticky -->
+  <div class="silla-sticky-container centering" id="silla-sticky-container">
+    <img id="silla-img" src="https://milapo.sirv.com/climaform-chair.png" alt="ClimaForm Chair" class="silla-img"/>
+  </div>
+
+  <section style="height: 120vh"></section>
+
+  <section class="features">
+    <h2 id="caracteristicas">Características Exclusivas</h2>
+    <ul>
+      <li id="feature1">✅ De oficina a mochila en segundos</li>
+      <li id="feature2">✅ Diseño ergonómico y elegante</li>
+      <li id="feature3">✅ Estilo adaptable para profesionales urbanos</li>
+    </ul>
+  </section>
+
+  <section class="testimonios" id="testimonios">
+    <h2 id="testimonios-titulo">Opiniones 5 estrellas de todo el mundo</h2>
+    <div id="testimonials-container"></div>
+  </section>
+
+  <section class="how-it-works">
+    <h2 id="how-title">¿Cómo se transforma?</h2>
+    <ol id="how-list">
+      <li>Presiona el botón lateral</li>
+      <li>Pliega el respaldo en 3 pasos</li>
+      <li>Guárdala en tu mochila</li>
+    </ol>
+  </section>
+
+  <footer>
+    <h2 id="pregunta">¿Listo para girar con estilo?</h2>
+    <a href="tel:+18092206417" id="reserva-link" title="ClimaForm">
+      <button id="boton" onclick="launchConfetti()">Reserva la tuya ahora</button>
+    </a>
+  </footer>
+
+  <script>
+    // Traducciones igual que antes...
+    const testimonials = {
+      es: [
+        {text: "¡ClimaForm me cambió la forma de moverme por la ciudad!", author: "Carla", country: "🇪🇸 España"},
+        {text: "Funcional, ligera y se ve increíble en reuniones.", author: "José", country: "🇨🇴 Colombia"},
+        {text: "¡Perfecta para el trabajo híbrido, la llevo a todos lados!", author: "Sofía", country: "🇲🇽 México"},
+        {text: "La mejor compra del año, muy cómoda y portátil.", author: "Juan", country: "🇦🇷 Argentina"},
+        {text: "Sorprende a todos mis colegas en la oficina.", author: "María", country: "🇨🇱 Chile"},
+        {text: "Ideal para freelancers y nómadas digitales.", author: "Andrés", country: "🇵🇪 Perú"}
+      ],
+      en: [
+        {text: "ClimaForm changed the way I move around the city!", author: "Carla", country: "🇪🇸 Spain"},
+        {text: "Functional, lightweight, and looks amazing in meetings.", author: "José", country: "🇨🇴 Colombia"},
+        {text: "Perfect for hybrid work, I take it everywhere!", author: "Sofia", country: "🇲🇽 Mexico"},
+        {text: "Best purchase of the year, very comfy and portable.", author: "Juan", country: "🇦🇷 Argentina"},
+        {text: "Surprises all my colleagues at the office.", author: "Maria", country: "🇨🇱 Chile"},
+        {text: "Ideal for freelancers and digital nomads.", author: "Andrew", country: "🇵🇪 Peru"}
+      ],
+      fr: [
+        {text: "ClimaForm a changé ma façon de bouger en ville !", author: "Carla", country: "🇪🇸 Espagne"},
+        {text: "Fonctionnelle, légère et superbe lors des réunions.", author: "José", country: "🇨🇴 Colombie"},
+        {text: "Parfaite pour le travail hybride, je l’emporte partout !", author: "Sofia", country: "🇲🇽 Mexique"},
+        {text: "Meilleur achat de l’année, très confortable et portable.", author: "Juan", country: "🇦🇷 Argentine"},
+        {text: "Elle surprend tous mes collègues au bureau.", author: "Maria", country: "🇨🇱 Chili"},
+        {text: "Idéale pour les freelances et les nomades digitaux.", author: "André", country: "🇵🇪 Pérou"}
+      ],
+      pt: [
+        {text: "A ClimaForm mudou a forma como me movo pela cidade!", author: "Carla", country: "🇪🇸 Espanha"},
+        {text: "Funcional, leve e fica incrível nas reuniões.", author: "José", country: "🇨🇴 Colômbia"},
+        {text: "Perfeita para o trabalho híbrido, levo para todo lugar!", author: "Sofia", country: "🇲🇽 México"},
+        {text: "Melhor compra do ano, muito confortável e portátil.", author: "Juan", country: "🇦🇷 Argentina"},
+        {text: "Surpreende todos meus colegas no escritório.", author: "Maria", country: "🇨🇱 Chile"},
+        {text: "Ideal para freelancers e nômades digitais.", author: "André", country: "🇵🇪 Peru"}
+      ]
+    };
+
+    const translations = {
+      es: {
+        titulo: "ClimaForm",
+        subtitulo: "Diseñada para tu postura. Ajustada a la temperatura.",
+        caracteristicas: "Características Exclusivas",
+        feature1: "✅ De oficina a mochila en segundos",
+        feature2: "✅ Diseño ergonómico y elegante",
+        feature3: "✅ Estilo adaptable para profesionales urbanos",
+        testimonios_titulo: "Opiniones 5 estrellas de todo el mundo",
+        how_title: "¿Cómo se transforma?",
+        how_list: [
+          "Presiona el botón lateral",
+          "Pliega el respaldo en 3 pasos",
+          "Guárdala en tu mochila"
+        ],
+        pregunta: "¿Listo para girar con estilo?",
+        boton: "Reserva la tuya ahora"
+      },
+      en: {
+        titulo: "ClimaForm",
+        subtitulo: "Engineered for posture. Tuned to temperature.",
+        caracteristicas: "Exclusive Features",
+        feature1: "✅ From office to backpack in seconds",
+        feature2: "✅ Ergonomic and elegant design",
+        feature3: "✅ Adaptable style for urban professionals",
+        testimonios_titulo: "5-star reviews from around the world",
+        how_title: "How does it transform?",
+        how_list: [
+          "Press the side button",
+          "Fold the backrest in 3 steps",
+          "Store it in your backpack"
+        ],
+        pregunta: "Ready to move with style?",
+        boton: "Reserve yours now"
+      },
+      fr: {
+        titulo: "ClimaForm",
+        subtitulo: "Conçue pour la posture. Réglée pour la température.",
+        caracteristicas: "Fonctionnalités exclusives",
+        feature1: "✅ Du bureau au sac à dos en secondes",
+        feature2: "✅ Design ergonomique et élégant",
+        feature3: "✅ Style adaptable pour les professionnels urbains",
+        testimonios_titulo: "Avis 5 étoiles du monde entier",
+        how_title: "Comment se transforme-t-elle ?",
+        how_list: [
+          "Appuyez sur le bouton latéral",
+          "Pliez le dossier en 3 étapes",
+          "Rangez-la dans votre sac à dos"
+        ],
+        pregunta: "Prêt à bouger avec style ?",
+        boton: "Réservez la vôtre maintenant"
+      },
+      pt: {
+        titulo: "ClimaForm",
+        subtitulo: "Projetada para sua postura. Ajustada à temperatura.",
+        caracteristicas: "Recursos exclusivos",
+        feature1: "✅ Do escritório para a mochila em segundos",
+        feature2: "✅ Design ergonômico e elegante",
+        feature3: "✅ Estilo adaptável para profissionais urbanos",
+        testimonios_titulo: "Avaliações 5 estrelas de todo o mundo",
+        how_title: "Como se transforma?",
+        how_list: [
+          "Pressione o botão lateral",
+          "Dobre o encosto em 3 passos",
+          "Guarde na sua mochila"
+        ],
+        pregunta: "Pronto para girar com estilo?",
+        boton: "Reserve a sua agora"
+      }
+    };
+
+    let currentLang = 'es';
+    function setLanguage(lang) {
+      currentLang = lang;
+      const t = translations[lang];
+      document.getElementById("titulo").innerText = t.titulo;
+      document.getElementById("subtitulo").innerText = t.subtitulo;
+      document.getElementById("caracteristicas").innerText = t.caracteristicas;
+      document.getElementById("feature1").innerText = t.feature1;
+      document.getElementById("feature2").innerText = t.feature2;
+      document.getElementById("feature3").innerText = t.feature3;
+      document.getElementById("testimonios-titulo").innerText = t.testimonios_titulo;
+      document.getElementById("how-title").innerText = t.how_title;
+      // Cambiar lista de pasos
+      const howList = document.getElementById("how-list");
+      howList.innerHTML = "";
+      t.how_list.forEach(item => {
+        const li = document.createElement('li');
+        li.innerText = item;
+        howList.appendChild(li);
+      });
+      document.getElementById("pregunta").innerText = t.pregunta;
+      document.getElementById("boton").innerText = t.boton;
+      showTestimonials(lang);
+    }
+
+    function showTestimonials(lang) {
+      const container = document.getElementById("testimonials-container");
+      container.innerHTML = "";
+      testimonials[lang].forEach(test => {
+        const card = document.createElement('div');
+        card.className = 'testimonial-card';
+        card.innerHTML = `
+          <div class="stars">★★★★★</div>
+          <span class="country">${test.country}</span>
+          <p>${test.text}</p>
+          <div style="text-align:right;font-weight:bold;">– ${test.author}</div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    // Silla sticky: baja pegada a la derecha, sube grande al centro
+    let prevScroll = 0;
+    window.addEventListener('scroll', function() {
+      const sticky = document.getElementById('silla-sticky-container');
+      const silla = document.getElementById('silla-img');
+      let scrollDown = window.scrollY > prevScroll;
+      prevScroll = window.scrollY;
+
+      // Cuando bajas: silla pequeña pegada a la derecha
+      if(window.scrollY > 80 && scrollDown) {
+        sticky.classList.remove("centering");
+        silla.classList.add("silla-mini");
+      } else if(window.scrollY < 80 || !scrollDown) {
+        sticky.classList.add("centering");
+        silla.classList.remove("silla-mini");
+      }
+    });
+
+    // Estado inicial
+    document.addEventListener("DOMContentLoaded", function() {
+      setLanguage('es');
+    });
+
+    // Confetti (canvas)
+    function launchConfetti() {
+      const canvas = document.getElementById('confetti-canvas');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      canvas.style.display = 'block';
+      const ctx = canvas.getContext('2d');
+      const confetti = [];
+      const colors = ['#ff5c00','#ffd700','#5cd6ff','#f0f','#0f0','#fff'];
+      for(let i=0;i<120;i++) {
+        confetti.push({
+          x: Math.random()*canvas.width,
+          y: Math.random()*-canvas.height,
+          r: 6+Math.random()*12,
+          d: Math.random()*80,
+          color: colors[Math.floor(Math.random()*colors.length)],
+          tilt: Math.random()*10-5,
+          tiltAngle: 0,
+          tiltAngleIncremental: (Math.random()*0.15)+.05,
+          speed: 2+Math.random()*3
+        });
+      }
+
+      function drawConfetti() {
+        ctx.clearRect(0,0,canvas.width,canvas.height);
+        for(let i=0;i<confetti.length;i++){
+          let c=confetti[i];
+          ctx.beginPath();
+          ctx.lineWidth = c.r;
+          ctx.strokeStyle = c.color;
+          ctx.moveTo(c.x+c.tilt+c.r/2, c.y);
+          ctx.lineTo(c.x+c.tilt, c.y+c.r*2);
+          ctx.stroke();
+        }
+        updateConfetti();
+      }
+
+      function updateConfetti() {
+        for(let i=0;i<confetti.length;i++){
+          let c=confetti[i];
+          c.y += c.speed;
+          c.tiltAngle += c.tiltAngleIncremental;
+          c.tilt = Math.sin(c.tiltAngle- (i%3)) * 15;
+          if(c.y > canvas.height+20) {
+            c.x = Math.random()*canvas.width;
+            c.y = -20;
+            c.tilt = Math.random()*10-5;
+          }
+        }
+      }
+
+      let duration = 0;
+      function animate() {
+        drawConfetti();
+        duration++;
+        if(duration<90) requestAnimationFrame(animate);
+        else canvas.style.display = 'none';
+      }
+      animate();
+    }
+  </script>
+</body>
+</html>
